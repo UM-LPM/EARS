@@ -62,12 +62,10 @@ public class WOA extends NumberAlgorithm {
         this.task = task;
 
         initPopulation();
-
-        int maxIt = 200;
-
-        //bestSolution = population.get(0);
+        bestSolution = null;
         updateBest();
 
+        int maxIt = 200;
         if (task.getStopCriterion() == StopCriterion.ITERATIONS) {
             maxIt = task.getMaxIterations();
         }
