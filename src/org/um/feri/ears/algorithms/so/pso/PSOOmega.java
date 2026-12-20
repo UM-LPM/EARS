@@ -17,8 +17,8 @@ public class PSOOmega extends NumberAlgorithm {
     @AlgorithmParameter(name = "population size")
     private int popSize;
 
-    private ArrayList<PsoSolution> population;
-    private PsoSolution gBest; //global best
+    private ArrayList<PsoGbestSolution> population;
+    private PsoGbestSolution gBest; //global best
     private double omega, phiG, phiP;
 
     public PSOOmega() {
@@ -59,9 +59,9 @@ public class PSOOmega extends NumberAlgorithm {
                 task.problem.makeFeasible(population.get(i));
                 task.eval(population.get(i));
                 if (task.problem.isFirstBetter(population.get(i), population.get(i).pBest))
-                    population.get(i).pBest = new PsoSolution(population.get(i));
+                    population.get(i).pBest = new PsoGbestSolution(population.get(i));
 
-                if (task.problem.isFirstBetter(population.get(i), gBest)) gBest = new PsoSolution(population.get(i));
+                if (task.problem.isFirstBetter(population.get(i), gBest)) gBest = new PsoGbestSolution(population.get(i));
                 if (task.isStopCriterion()) break;
             }
             task.incrementNumberOfIterations();
@@ -72,9 +72,9 @@ public class PSOOmega extends NumberAlgorithm {
     private void initPopulation() throws StopCriterionException {
         population = new ArrayList<>();
         for (int i = 0; i < popSize; i++) {
-            population.add(new PsoSolution(task));
+            population.add(new PsoGbestSolution(task));
             if (i == 0) gBest = population.get(0);
-            else if (task.problem.isFirstBetter(population.get(i), gBest)) gBest = new PsoSolution(population.get(i));
+            else if (task.problem.isFirstBetter(population.get(i), gBest)) gBest = new PsoGbestSolution(population.get(i));
         }
     }
 
